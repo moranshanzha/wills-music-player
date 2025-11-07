@@ -1,29 +1,17 @@
 <template>
   <div id="app">
     <header>
-      <h1>Wills Music</h1>
+      <div class="header-content">
+        <h1>Wills Music</h1>
+        <nav class="top-nav">
+          <router-link to="/login" class="nav-link">Login</router-link>
+          <router-link to="/register" class="nav-link">Register</router-link>
+          <router-link to="/profile" class="nav-link">Profile</router-link>
+        </nav>
+      </div>
     </header>
     <main>
-      <section class="player">
-        <h2 class="song-title">{{ current.title }} - <span>{{ current.artist }}</span></h2>
-        <div class="controls">
-          <button class="prev" @click="prev">Prev</button>
-          <button class="play" v-if="!isPlaying" @click="play">Play</button>
-          <button class="pause" v-else @click="pause">Pause</button>
-          <button class="next" @click="next">Next</button>
-        </div>
-        <div class="seek">
-          <div class="current" :class="typeof currentTime === 'number' ? 'visible' : 'hidden'">Current Time: {{ Math.floor(currentTime / 60) }}:{{ Math.floor(currentTime % 60) }}</div>
-          <input :class="isPlaying ? 'visible' : 'hidden'" type="range" id="seek" :value="currentTime" :max="this.duration" @mousedown="pause" @mouseup="seek" />
-          <div class="length" :class="typeof this.duration === 'number' ? 'visible' : 'hidden'">Song duration: {{ Math.round(this.duration / 60) }}:{{ Math.round(this.duration % 60) }}</div>
-        </div>
-      </section>
-      <section class="playlist">
-        <h3>The Playlist</h3>
-        <button v-for="song in songs" :key="song" @click="play(song)" :class="(song.src === current.src) ? 'song playing' : 'song'">
-          {{ song.title }} - {{ song.artist }}
-        </button>
-      </section>
+      <router-view />
     </main>
   </div>
 </template>
